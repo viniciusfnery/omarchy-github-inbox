@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Inbox.js" as Inbox
 
@@ -69,8 +70,8 @@ Item {
   // GitHub's own reading: a merged PR and a completed issue are done, a
   // closed unmerged PR is the only red, "not planned" is quiet.
   function stateColor(state) {
-    if (state === "MERGED") return Color.accent
-    if (state === "CLOSED" && !isPr) return d && d.stateReason === "NOT_PLANNED" ? inbox.dim : Color.accent
+    if (state === "MERGED") return Commons.Color.accent
+    if (state === "CLOSED" && !isPr) return d && d.stateReason === "NOT_PLANNED" ? inbox.dim : Commons.Color.accent
     if (state === "CLOSED") return inbox.urgent
     if (state === "DRAFT") return inbox.dim
     return inbox.foreground
@@ -627,7 +628,7 @@ Item {
     height: Style.space(16)
     gradient: Gradient {
       GradientStop { position: 0.0; color: "transparent" }
-      GradientStop { position: 1.0; color: Color.popups.background }
+      GradientStop { position: 1.0; color: Commons.Color.popups.background }
     }
   }
 
@@ -644,7 +645,7 @@ Item {
     implicitWidth: moreText.implicitWidth + Style.space(14)
     implicitHeight: moreText.implicitHeight + Style.space(4)
     radius: Style.cornerRadius
-    color: Color.popups.background
+    color: Commons.Color.popups.background
     borderSpec: Border.flat(pane.inbox.alpha(pane.inbox.foreground, 0.3), 1)
 
     Text {
