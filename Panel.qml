@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Inbox.js" as Inbox
 
@@ -13,8 +14,8 @@ Panel {
   ipcTarget: "viniciusfnery.github-inbox"
   manageIpc: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -2059,7 +2060,7 @@ Panel {
                   id: focusBannerGlyph
                   anchors.verticalCenter: parent.verticalCenter
                   text: "󰓾"
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.heading
                 }
@@ -2773,7 +2774,7 @@ Panel {
           return parts.join(" · ")
         }
         textFormat: Text.PlainText
-        color: scopeRow.st.focus === "none" ? root.dim : Color.accent
+        color: scopeRow.st.focus === "none" ? root.dim : Commons.Color.accent
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
       }
@@ -2785,9 +2786,9 @@ Panel {
         iconText: "󰓾"
         tooltipText: scopeRow.st.focus === "all" ? "Remove from focus (f)"
           : (scopeRow.isOrg ? "Focus on the whole org (f)" : "Add to focus (f)")
-        foreground: scopeRow.st.focus === "all" ? Color.accent
-          : (scopeRow.st.focus === "some" ? root.alpha(Color.accent, 0.6) : root.alpha(root.dim, 0.55))
-        hoverColor: scopeRow.st.focus === "none" ? root.foreground : Color.accent
+        foreground: scopeRow.st.focus === "all" ? Commons.Color.accent
+          : (scopeRow.st.focus === "some" ? root.alpha(Commons.Color.accent, 0.6) : root.alpha(root.dim, 0.55))
+        hoverColor: scopeRow.st.focus === "none" ? root.foreground : Commons.Color.accent
         fontFamily: root.fontFamily
         onClicked: root.toggleFocus(scopeRow.entry)
       }
@@ -2963,7 +2964,7 @@ Panel {
         width: Style.space(7)
         height: width
         radius: width / 2
-        color: Color.accent
+        color: Commons.Color.accent
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
       }
